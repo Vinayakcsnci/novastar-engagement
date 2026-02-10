@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStar Hotels - AI Post-Stay Engagement System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">★</span>
+            <span class="logo-text">NovaStar</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="insights">
+                <span class="nav-icon">🔍</span>
+                <span>Guest Insights</span>
+            </li>
+            <li class="nav-item" data-section="journey">
+                <span class="nav-icon">🗺️</span>
+                <span>Engagement Journey</span>
+            </li>
+            <li class="nav-item" data-section="messages">
+                <span class="nav-icon">✉️</span>
+                <span>AI Messages</span>
+            </li>
+            <li class="nav-item" data-section="architecture">
+                <span class="nav-icon">⚙️</span>
+                <span>System Architecture</span>
+            </li>
+            <li class="nav-item" data-section="simulation">
+                <span class="nav-icon">▶️</span>
+                <span>Live Simulation</span>
+            </li>
+        </ul>
+        <div class="nav-footer">
+            <p>Multi-Agent AI System</p>
+            <p class="version">v1.0.0</p>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>AI Post-Stay Engagement Dashboard</h1>
+                <p class="subtitle">Converting one-time guests into loyal customers</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-info">
+                        <h3>12,847</h3>
+                        <p>Active Guest Journeys</p>
+                    </div>
+                    <div class="stat-trend up">+18%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">📧</div>
+                    <div class="stat-info">
+                        <h3>42.3%</h3>
+                        <p>Email Open Rate</p>
+                    </div>
+                    <div class="stat-trend up">+5.2%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">🔄</div>
+                    <div class="stat-info">
+                        <h3>23.7%</h3>
+                        <p>Repeat Booking Rate</p>
+                    </div>
+                    <div class="stat-trend up">+8.4%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">💰</div>
+                    <div class="stat-info">
+                        <h3>$2.4M</h3>
+                        <p>Revenue from Rebookings</p>
+                    </div>
+                    <div class="stat-trend up">+32%</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card agent-flow-card">
+                    <h2>5-Agent Workflow Pipeline</h2>
+                    <div class="agent-pipeline">
+                        <div class="agent-node" data-agent="1">
+                            <div class="agent-circle">1</div>
+                            <div class="agent-label">Guest Insight Analyst</div>
+                            <div class="agent-status complete">Complete</div>
+                        </div>
+                        <div class="agent-connector"></div>
+                        <div class="agent-node" data-agent="2">
+                            <div class="agent-circle">2</div>
+                            <div class="agent-label">Personalization Strategist</div>
+                            <div class="agent-status complete">Complete</div>
+                        </div>
+                        <div class="agent-connector"></div>
+                        <div class="agent-node" data-agent="3">
+                            <div class="agent-circle">3</div>
+                            <div class="agent-label">AI Content Generator</div>
+                            <div class="agent-status complete">Complete</div>
+                        </div>
+                        <div class="agent-connector"></div>
+                        <div class="agent-node" data-agent="4">
+                            <div class="agent-circle">4</div>
+                            <div class="agent-label">Systems Architect</div>
+                            <div class="agent-status complete">Complete</div>
+                        </div>
+                        <div class="agent-connector"></div>
+                        <div class="agent-node" data-agent="5">
+                            <div class="agent-circle">5</div>
+                            <div class="agent-label">Strategy Evaluator</div>
+                            <div class="agent-status complete">Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Journey Stage Distribution</h2>
+                    <div class="journey-bars">
+                        <div class="journey-bar-item">
+                            <span class="bar-label">Day 0-3</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 100%"></div>
+                            </div>
+                            <span class="bar-value">3,421</span>
+                        </div>
+                        <div class="journey-bar-item">
+                            <span class="bar-label">Day 7-14</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 78%"></div>
+                            </div>
+                            <span class="bar-value">2,668</span>
+                        </div>
+                        <div class="journey-bar-item">
+                            <span class="bar-label">Day 21-30</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 61%"></div>
+                            </div>
+                            <span class="bar-value">2,085</span>
+                        </div>
+                        <div class="journey-bar-item">
+                            <span class="bar-label">Day 45-60</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 45%"></div>
+                            </div>
+                            <span class="bar-value">1,539</span>
+                        </div>
+                        <div class="journey-bar-item">
+                            <span class="bar-label">Day 75-90</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 32%"></div>
+                            </div>
+                            <span class="bar-value">1,094</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Persona Breakdown</h2>
+                    <div class="persona-list">
+                        <div class="persona-item">
+                            <div class="persona-avatar">👔</div>
+                            <div class="persona-info">
+                                <h4>Road Warrior Rachel</h4>
+                                <p>Business travelers</p>
+                            </div>
+                            <div class="persona-percent">28%</div>
+                        </div>
+                        <div class="persona-item">
+                            <div class="persona-avatar">💑</div>
+                            <div class="persona-info">
+                                <h4>Weekend Escape Eric</h4>
+                                <p>Couples seeking getaways</p>
+                            </div>
+                            <div class="persona-percent">31%</div>
+                        </div>
+                        <div class="persona-item">
+                            <div class="persona-avatar">👨‍👩‍👧‍👦</div>
+                            <div class="persona-info">
+                                <h4>Family Vacation Fiona</h4>
+                                <p>Families with children</p>
+                            </div>
+                            <div class="persona-percent">22%</div>
+                        </div>
+                        <div class="persona-item">
+                            <div class="persona-avatar">💵</div>
+                            <div class="persona-info">
+                                <h4>Budget Conscious Ben</h4>
+                                <p>Price-sensitive travelers</p>
+                            </div>
+                            <div class="persona-percent">19%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="section">
+            <div class="section-header">
+                <div class="agent-badge">Agent 1: Guest Insight Analyst</div>
+                <h1>Why Satisfied Guests Don't Return</h1>
+                <p class="subtitle">7 key insights from behavioral analysis</p>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-number">1</div>
+                    <h3>The "Invisible Hotel" Problem</h3>
+                    <p>Mid-range hotels deliver competent service but lack memorable differentiation. Guests recall the destination, not the hotel. No emotional anchor is created during the stay.</p>
+                    <div class="insight-impact high">High Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">2</div>
+                    <h3>Friction Asymmetry</h3>
+                    <p>Booking via OTAs is frictionless. Direct rebooking requires remembering hotel name, navigating their website, comparing prices. Path of least resistance leads elsewhere.</p>
+                    <div class="insight-impact high">High Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">3</div>
+                    <h3>Price Comparison Habit</h3>
+                    <p>Guests assume they'll find better deals by shopping around. Loyalty feels economically irrational without visible, immediate rewards.</p>
+                    <div class="insight-impact medium">Medium Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">4</div>
+                    <h3>Memory Decay</h3>
+                    <p>Positive stay memories fade within 2-3 weeks. No reinforcement of good experiences occurs post-checkout. By rebooking time, emotional connection is gone.</p>
+                    <div class="insight-impact high">High Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">5</div>
+                    <h3>The Personalization Gap</h3>
+                    <p>Hotels know guests stayed but don't demonstrate they remember them. Follow-up feels transactional, not relational. Airbnb hosts send personal messages; hotels send surveys.</p>
+                    <div class="insight-impact high">High Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">6</div>
+                    <h3>Life Context Blindness</h3>
+                    <p>Hotels don't know why guests traveled (business, family vacation, anniversary). Generic offers feel irrelevant. No anticipation of future travel needs.</p>
+                    <div class="insight-impact medium">Medium Impact</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">7</div>
+                    <h3>Loyalty Program Fatigue</h3>
+                    <p>Points programs feel complicated and slow to reward. Guests are enrolled in too many programs. Perceived value is low for infrequent travelers.</p>
+                    <div class="insight-impact low">Low Impact</div>
+                </div>
+            </div>
+
+            <div class="card personas-table-card">
+                <h2>Guest Personas</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Persona</th>
+                            <th>Description</th>
+                            <th>Stay Frequency</th>
+                            <th>Key Motivations</th>
+                            <th>Barriers to Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Road Warrior Rachel</strong></td>
+                            <td>Business traveler, 30-45</td>
+                            <td><span class="badge green">High (8-12x/yr)</span></td>
+                            <td>Consistency, convenience, rewards</td>
+                            <td>Uses corporate booking tool</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weekend Escape Eric</strong></td>
+                            <td>Couple, 28-40</td>
+                            <td><span class="badge yellow">Medium (2-4x/yr)</span></td>
+                            <td>Value, romantic getaways</td>
+                            <td>Seeks novelty over familiarity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Family Vacation Fiona</strong></td>
+                            <td>Parent, 35-50</td>
+                            <td><span class="badge red">Low (1-2x/yr)</span></td>
+                            <td>Kid-friendly, pool, breakfast</td>
+                            <td>Long gaps; forgets hotel names</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Budget Conscious Ben</strong></td>
+                            <td>Solo/couple, 25-35</td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td>Lowest price, clean room</td>
+                            <td>Always books cheapest option</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Event Attendee Anna</strong></td>
+                            <td>Conference/wedding guest</td>
+                            <td><span class="badge gray">Sporadic</span></td>
+                            <td>Proximity to event</td>
+                            <td>Booking driven by organizer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section id="journey" class="section">
+            <div class="section-header">
+                <div class="agent-badge">Agent 2: Post-Stay Personalization Strategist</div>
+                <h1>90-Day Engagement Journey</h1>
+                <p class="subtitle">Strategic touchpoints designed from guest insights</p>
+            </div>
+
+            <div class="journey-timeline">
+                <div class="timeline-item" data-day="0">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 0</div>
+                        <h3>Thank-you + Memory Capture</h3>
+                        <p>Create emotional anchor at checkout</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #1</span>
+                            <span class="tag">Insight #4</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="1">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 1</div>
+                        <h3>Micro Survey (3 questions)</h3>
+                        <p>Gather preference data for personalization</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="3">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 3</div>
+                        <h3>Photo/Memory Email</h3>
+                        <p>"Your weekend in..." reinforcement</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #4</span>
+                            <span class="tag">Insight #5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="7">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 7</div>
+                        <h3>Loyalty Value Explainer</h3>
+                        <p>Combat program fatigue with clear benefits</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="14">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 14</div>
+                        <h3>Local Content ("What you missed")</h3>
+                        <p>Compete with Airbnb's local appeal</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #3</span>
+                            <span class="tag">Insight #5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="21">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 21</div>
+                        <h3>"We Remember You" Message</h3>
+                        <p>Demonstrate recognition and memory</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #5</span>
+                            <span class="tag">Insight #1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="30">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 30</div>
+                        <h3>Soft Rebooking Prompt</h3>
+                        <p>Season-based travel anticipation</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="45">
+                    <div class="timeline-marker highlight"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 45</div>
+                        <h3>Exclusive Direct-Booking Offer</h3>
+                        <p>Counter price comparison habit with value</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #2</span>
+                            <span class="tag">Insight #3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="60">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 60</div>
+                        <h3>Event/Occasion Reminder</h3>
+                        <p>Anniversary and special date triggers</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item" data-day="90">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-day">Day 90</div>
+                        <h3>Re-engagement or Sunset</h3>
+                        <p>Final attempt or archive inactive</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Insight #4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card variables-card">
+                <h2>Personalization Variables</h2>
+                <div class="variables-grid">
+                    <div class="variable-item">
+                        <code>guest_name</code>
+                        <span>Reservation system</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>stay_dates</code>
+                        <span>PMS data</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>room_type</code>
+                        <span>PMS data</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>purpose_of_travel</code>
+                        <span>Survey (Day 1)</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>companion_type</code>
+                        <span>Booking data</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>local_activities</code>
+                        <span>Concierge logs</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>special_occasions</code>
+                        <span>Survey / notes</span>
+                    </div>
+                    <div class="variable-item">
+                        <code>coffee_preference</code>
+                        <span>F&B POS data</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section id="messages" class="section">
+            <div class="section-header">
+                <div class="agent-badge">Agent 3: AI Messaging & Content Generator</div>
+                <h1>AI-Generated Message Templates</h1>
+                <p class="subtitle">Competing with Airbnb's human warmth</p>
+            </div>
+
+            <div class="messages-container">
+                <div class="message-card">
+                    <div class="message-header">
+                        <span class="message-type">Message 1</span>
+                        <span class="message-timing">Day 0 - Immediate Post-Checkout</span>
+                    </div>
+                    <div class="message-preview">
+                        <div class="email-header">
+                            <strong>Subject:</strong> Thanks for staying with us, <span class="var">{guest_name}</span> — safe travels home
+                        </div>
+                        <div class="email-body">
+                            <p>Hi <span class="var">{guest_name}</span>,</p>
+                            <p>We hope your <span class="var">{purpose_of_travel}</span> in <span class="var">{city}</span> was everything you wanted it to be.</p>
+                            <p>Your room on the <span class="var">{floor_number}</span>th floor is already missing you — we've made a note that you prefer <span class="var">{room_preference}</span> for next time.</p>
+                            <p>If anything about your stay didn't meet expectations, reply directly to this email. I read every response personally.</p>
+                            <p>Until we meet again,<br>
+                            <strong><span class="var">{hotel_manager_name}</span></strong><br>
+                            General Manager, NovaStar <span class="var">{location}</span></p>
+                            <p class="ps">P.S. — Your checkout photo from the lobby is attached. A small memory from your time here.</p>
+                        </div>
+                    </div>
+                    <div class="message-psychology">
+                        <h4>Psychology Annotations</h4>
+                        <ul>
+                            <li><strong>Personal signature from GM</strong> — counters "invisible hotel" problem</li>
+                            <li><strong>"Already missing you"</strong> — creates emotional reciprocity</li>
+                            <li><strong>Noting room preference</strong> — demonstrates visible personalization</li>
+                            <li><strong>Direct reply invitation</strong> — differentiates from impersonal surveys</li>
+                            <li><strong>Photo attachment</strong> — creates tangible memory anchor</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="message-card">
+                    <div class="message-header">
+                        <span class="message-type">Message 2</span>
+                        <span class="message-timing">Day 14 - Memory-Based Follow-up</span>
+                    </div>
+                    <div class="message-preview">
+                        <div class="email-header">
+                            <strong>Subject:</strong> <span class="var">{guest_name}</span>, we found something you'd love near <span class="var">{city}</span>
+                        </div>
+                        <div class="email-body">
+                            <p>Hi <span class="var">{guest_name}</span>,</p>
+                            <p>Remember that <span class="var">{local_attraction}</span> you visited during your <span class="var">{stay_dates}</span> trip?</p>
+                            <p>They just announced a <span class="var">{relevant_event}</span> happening next month. Thought you'd want to know.</p>
+                            <p>Also — our concierge put together a list of hidden gems you didn't get to see last time:</p>
+                            <ul>
+                                <li><span class="var">{local_recommendation_1}</span> — 10 min walk from our lobby</li>
+                                <li><span class="var">{local_recommendation_2}</span> — perfect for <span class="var">{companion_type}</span></li>
+                                <li><span class="var">{local_recommendation_3}</span> — the locals' favorite</li>
+                            </ul>
+                            <p><em>No booking pitch today. Just thought you'd enjoy this.</em></p>
+                            <p>Warmly,<br>The NovaStar <span class="var">{location}</span> team</p>
+                        </div>
+                    </div>
+                    <div class="message-psychology">
+                        <h4>Psychology Annotations</h4>
+                        <ul>
+                            <li><strong>References specific activities</strong> — proves hotel remembers personally</li>
+                            <li><strong>"No booking pitch"</strong> — builds trust, reduces commercial fatigue</li>
+                            <li><strong>Local content</strong> — competes with Airbnb's "authentic local" positioning</li>
+                            <li><strong>Hidden gems framing</strong> — appeals to Weekend Escape Eric persona</li>
+                            <li><strong>Companion-aware recommendations</strong> — shows life context understanding</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="message-card">
+                    <div class="message-header">
+                        <span class="message-type">Message 3</span>
+                        <span class="message-timing">Day 45 - Rebooking Incentive</span>
+                    </div>
+                    <div class="message-preview">
+                        <div class="email-header">
+                            <strong>Subject:</strong> <span class="var">{guest_name}</span> — your room is waiting (and 20% off is too)
+                        </div>
+                        <div class="email-body">
+                            <p>Hi <span class="var">{guest_name}</span>,</p>
+                            <p>It's been 45 days since you checked out of room <span class="var">{room_number}</span>.</p>
+                            <p>Here's what happens when you book direct with us instead of searching around:</p>
+                            <ul class="benefits-list">
+                                <li>✓ Your coffee order (<span class="var">{coffee_preference}</span>) ready at breakfast</li>
+                                <li>✓ Same floor, same view — because we saved your preferences</li>
+                                <li>✓ 20% off best available rate (better than Expedia, we checked)</li>
+                                <li>✓ Free late checkout — because <span class="var">{purpose_of_travel}</span> trips deserve extra sleep</li>
+                            </ul>
+                            <p>This rate is locked for you until <span class="var">{expiration_date}</span>.</p>
+                            <button class="cta-button">BOOK MY ROOM →</button>
+                            <p class="ps">P.S. — We remember you liked <span class="var">{specific_amenity}</span>. It'll be waiting.</p>
+                        </div>
+                    </div>
+                    <div class="message-psychology">
+                        <h4>Psychology Annotations</h4>
+                        <ul>
+                            <li><strong>Specific room reference</strong> — creates continuity and belonging</li>
+                            <li><strong>Preference enumeration</strong> — proves memory is actionable</li>
+                            <li><strong>"Better than Expedia"</strong> — directly addresses price comparison habit</li>
+                            <li><strong>Purpose-aware benefit</strong> — shows life context understanding</li>
+                            <li><strong>Deadline creates urgency</strong> — without feeling spammy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="section">
+            <div class="section-header">
+                <div class="agent-badge">Agent 4: Systems & Automation Architect</div>
+                <h1>Technical System Architecture</h1>
+                <p class="subtitle">End-to-end automation infrastructure</p>
+            </div>
+
+            <div class="architecture-diagram">
+                <div class="arch-layer" id="layer-input">
+                    <h3>Data Ingestion Layer</h3>
+                    <div class="arch-nodes">
+                        <div class="arch-node">
+                            <div class="node-icon">🏨</div>
+                            <div class="node-label">PMS (Opera)</div>
+                        </div>
+                        <div class="arch-node">
+                            <div class="node-icon">🍽️</div>
+                            <div class="node-label">POS/F&B</div>
+                        </div>
+                        <div class="arch-node">
+                            <div class="node-icon">🛎️</div>
+                            <div class="node-label">Concierge</div>
+                        </div>
+                        <div class="arch-node">
+                            <div class="node-icon">📋</div>
+                            <div class="node-label">Surveys</div>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">▼</div>
+                    <div class="arch-node central">
+                        <div class="node-icon">👤</div>
+                        <div class="node-label">Guest Profile Aggregator</div>
+                    </div>
+                </div>
+
+                <div class="arch-connector-vertical"></div>
+
+                <div class="arch-layer" id="layer-orchestrator">
+                    <h3>AI Agent Orchestrator</h3>
+                    <div class="orchestrator-box">
+                        <div class="state-machine">
+                            <h4>Journey State Machine</h4>
+                            <div class="state-flow">
+                                <span class="state">D0</span>→
+                                <span class="state">D1</span>→
+                                <span class="state">D3</span>→
+                                <span class="state">D7</span>→
+                                <span class="state">D14</span>→
+                                <span class="state">D21</span>→
+                                <span class="state">...</span>
+                            </div>
+                        </div>
+                        <div class="agent-components">
+                            <div class="component">
+                                <h4>Trigger Evaluator</h4>
+                                <ul>
+                                    <li>Time-based</li>
+                                    <li>Event-based</li>
+                                    <li>Behavior-based</li>
+                                </ul>
+                            </div>
+                            <div class="component">
+                                <h4>Content Generator</h4>
+                                <ul>
+                                    <li>Template fill</li>
+                                    <li>Tone adjust</li>
+                                    <li>A/B variants</li>
+                                </ul>
+                            </div>
+                            <div class="component">
+                                <h4>Channel Selector</h4>
+                                <ul>
+                                    <li>Email</li>
+                                    <li>SMS</li>
+                                    <li>Push</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-connector-vertical"></div>
+
+                <div class="arch-layer" id="layer-delivery">
+                    <h3>Delivery & Feedback</h3>
+                    <div class="arch-nodes">
+                        <div class="arch-node">
+                            <div class="node-icon">📧</div>
+                            <div class="node-label">SendGrid</div>
+                        </div>
+                        <div class="arch-node">
+                            <div class="node-icon">📱</div>
+                            <div class="node-label">Twilio</div>
+                        </div>
+                        <div class="arch-node">
+                            <div class="node-icon">📊</div>
+                            <div class="node-label">Analytics</div>
+                        </div>
+                    </div>
+                    <div class="feedback-loop">
+                        <span>← Feedback Loop (engagement scoring) ←</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card execution-flow-card">
+                <h2>7-Step Execution Flow</h2>
+                <div class="execution-steps">
+                    <div class="exec-step">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <h4>Checkout Event Received</h4>
+                            <p>PMS webhook triggers profile aggregation</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h4>Journey Initialization</h4>
+                            <p>State machine creates journey instance</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h4>Trigger Evaluation</h4>
+                            <p>Check time, event, and behavior conditions</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <h4>Content Generation</h4>
+                            <p>LLM fills template with personalization</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">5</div>
+                        <div class="step-content">
+                            <h4>Channel Selection</h4>
+                            <p>Choose optimal delivery method</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">6</div>
+                        <div class="step-content">
+                            <h4>Delivery Execution</h4>
+                            <p>Send via SendGrid/Twilio with tracking</p>
+                        </div>
+                    </div>
+                    <div class="exec-step">
+                        <div class="step-num">7</div>
+                        <div class="step-content">
+                            <h4>Feedback Loop</h4>
+                            <p>Update engagement scores, optimize</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation Section -->
+        <section id="simulation" class="section">
+            <div class="section-header">
+                <div class="agent-badge">Agent 5: Strategy Evaluator & Critic</div>
+                <h1>Live Simulation & Evaluation</h1>
+                <p class="subtitle">Test the engagement system with sample guests</p>
+            </div>
+
+            <div class="simulation-container">
+                <div class="simulation-panel">
+                    <h2>Guest Profile Generator</h2>
+                    <div class="form-group">
+                        <label>Guest Name</label>
+                        <input type="text" id="sim-name" value="Sarah Chen">
+                    </div>
+                    <div class="form-group">
+                        <label>Persona Type</label>
+                        <select id="sim-persona">
+                            <option value="rachel">Road Warrior Rachel</option>
+                            <option value="eric" selected>Weekend Escape Eric</option>
+                            <option value="fiona">Family Vacation Fiona</option>
+                            <option value="ben">Budget Conscious Ben</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Purpose of Travel</label>
+                        <select id="sim-purpose">
+                            <option value="business">Business Trip</option>
+                            <option value="anniversary" selected>Anniversary</option>
+                            <option value="family">Family Vacation</option>
+                            <option value="weekend">Weekend Getaway</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="sim-location" value="San Francisco">
+                    </div>
+                    <button class="btn-primary" id="run-simulation">Run Simulation</button>
+                </div>
+
+                <div class="simulation-output" id="simulation-output">
+                    <h2>Generated Journey Preview</h2>
+                    <div class="output-placeholder">
+                        <p>Click "Run Simulation" to generate a personalized engagement journey</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="evaluation-grid">
+                <div class="eval-card pros">
+                    <h3>✓ Strengths</h3>
+                    <ul>
+                        <li>Clear role separation reduces cognitive overload</li>
+                        <li>Traceable reasoning for audit purposes</li>
+                        <li>Domain expertise applied at appropriate stages</li>
+                        <li>Composable — can swap agents independently</li>
+                        <li>Human-auditable checkpoints between stages</li>
+                        <li>Prevents scope creep within agents</li>
+                    </ul>
+                </div>
+                <div class="eval-card cons">
+                    <h3>✗ Weaknesses</h3>
+                    <ul>
+                        <li>Context compression loses nuance in handoffs</li>
+                        <li>No backpropagation — later agents can't inform earlier ones</li>
+                        <li>Sequential bottleneck — no parallel exploration</li>
+                        <li>Single path — first approach gets implemented</li>
+                        <li>Handoff quality depends on summarization</li>
+                        <li>No iteration — Agent 5 can't revise Agent 2</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card risks-card">
+                <h2>Risk Assessment</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Risk</th>
+                            <th>Likelihood</th>
+                            <th>Impact</th>
+                            <th>Mitigation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Insight drift</td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td><span class="badge red">High</span></td>
+                            <td>Require explicit insight→decision mapping</td>
+                        </tr>
+                        <tr>
+                            <td>Over-personalization (creepy)</td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td><span class="badge red">High</span></td>
+                            <td>Human review of templates; opt-out prominence</td>
+                        </tr>
+                        <tr>
+                            <td>Data sparsity</td>
+                            <td><span class="badge red">High</span></td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td>Default personas for low-data guests</td>
+                        </tr>
+                        <tr>
+                            <td>Channel fatigue</td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td>Engagement score gating</td>
+                        </tr>
+                        <tr>
+                            <td>Privacy compliance (GDPR)</td>
+                            <td><span class="badge yellow">Medium</span></td>
+                            <td><span class="badge red">High</span></td>
+                            <td>Legal review; preference center</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card kpis-card">
+                <h2>Key Performance Indicators</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-section">
+                        <h4>Leading Indicators</h4>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Email Open Rate</span>
+                            <span class="kpi-target">Target: >35%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Click-through Rate</span>
+                            <span class="kpi-target">Target: >8%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Survey Response Rate</span>
+                            <span class="kpi-target">Target: >25%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Unsubscribe Rate</span>
+                            <span class="kpi-target">Target: <2%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-section">
+                        <h4>Lagging Indicators</h4>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Direct Booking Rate</span>
+                            <span class="kpi-target">Target: +15% YoY</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Repeat Stay Rate</span>
+                            <span class="kpi-target">Target: +20%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">OTA Booking Share</span>
+                            <span class="kpi-target">Target: -10%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-name">Customer Lifetime Value</span>
+                            <span class="kpi-target">Target: +25%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

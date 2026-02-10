@@ -1,0 +1,18 @@
+{
+  "name": "novastar-engagement-system",
+  "version": "1.0.0",
+  "description": "NovaStar Hotels - AI-Powered Post-Stay Engagement System",
+  "scripts": {
+    "start": "npx serve -l 8080",
+    "dev": "npx live-server --port=8080"
+  },
+  "keywords": [
+    "hotel",
+    "engagement",
+    "ai",
+    "multi-agent",
+    "customer-loyalty"
+  ],
+  "author": "NovaStar Hotels",
+  "license": "MIT"
+}

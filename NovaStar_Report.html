@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStar Hotels - AI Post-Stay Engagement System Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: white;
+            padding: 40px;
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            page-break-after: always;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            margin: -40px;
+            padding: 40px;
+        }
+
+        .cover-logo {
+            font-size: 72pt;
+            margin-bottom: 20px;
+        }
+
+        .cover-title {
+            font-size: 28pt;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #f59e0b, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover-subtitle {
+            font-size: 16pt;
+            color: #94a3b8;
+            margin-bottom: 60px;
+        }
+
+        .cover-meta {
+            font-size: 11pt;
+            color: #64748b;
+        }
+
+        .cover-meta p {
+            margin: 5px 0;
+        }
+
+        h1 {
+            font-size: 22pt;
+            color: #1a1a2e;
+            border-bottom: 3px solid #6366f1;
+            padding-bottom: 10px;
+            margin: 30px 0 20px 0;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            color: #4f46e5;
+            margin: 25px 0 15px 0;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 13pt;
+            color: #1e293b;
+            margin: 20px 0 10px 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .section {
+            page-break-inside: avoid;
+            margin-bottom: 20px;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+            border-left: 4px solid #6366f1;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box h4 {
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .agent-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .agent-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #0ea5e9);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16pt;
+        }
+
+        .agent-title {
+            font-size: 14pt;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        ul, ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .metric-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 24pt;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .metric-label {
+            font-size: 10pt;
+            color: #64748b;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .pros {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .cons {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .pros h4 {
+            color: #16a34a;
+        }
+
+        .cons h4 {
+            color: #dc2626;
+        }
+
+        .message-example {
+            background: #1a1a2e;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            white-space: pre-wrap;
+        }
+
+        .message-example .var {
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.2);
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .architecture-ascii {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 8pt;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.3;
+        }
+
+        .toc {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #e2e8f0;
+        }
+
+        .toc a {
+            color: #1e293b;
+            text-decoration: none;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 9pt;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: 600;
+        }
+
+        .badge-high { background: #fee2e2; color: #dc2626; }
+        .badge-medium { background: #fef3c7; color: #d97706; }
+        .badge-low { background: #dcfce7; color: #16a34a; }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            .cover-page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <div class="cover-logo">★</div>
+        <h1 class="cover-title">NovaStar Hotels</h1>
+        <p class="cover-subtitle">AI-Powered Post-Stay Engagement System</p>
+        <p style="font-size: 14pt; margin-bottom: 40px;">Multi-Agent Workflow Technical Report</p>
+        <div class="cover-meta">
+            <p><strong>Document Type:</strong> System Design & Implementation Report</p>
+            <p><strong>Version:</strong> 1.0</p>
+            <p><strong>Date:</strong> February 10, 2026</p>
+            <p><strong>Classification:</strong> Internal Strategy Document</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li>1. Executive Summary</li>
+            <li>2. Business Context & Problem Statement</li>
+            <li>3. Multi-Agent Architecture Overview</li>
+            <li>4. Agent 1: Guest Insight Analyst</li>
+            <li>5. Agent 2: Post-Stay Personalization Strategist</li>
+            <li>6. Agent 3: AI Messaging & Content Generator</li>
+            <li>7. Agent 4: Systems & Automation Architect</li>
+            <li>8. Agent 5: Strategy Evaluator & Critic</li>
+            <li>9. Technical Implementation</li>
+            <li>10. Key Performance Indicators</li>
+            <li>11. Risk Assessment</li>
+            <li>12. Recommendations & Next Steps</li>
+        </ul>
+    </div>
+
+    <!-- Executive Summary -->
+    <h1>1. Executive Summary</h1>
+    <div class="section">
+        <p>This report presents a comprehensive AI-powered post-stay engagement system designed to convert one-time NovaStar Hotels guests into loyal repeat customers. The system employs a 5-agent multi-agent workflow architecture that analyzes guest behavior, designs personalized engagement strategies, generates AI-driven messaging, and provides technical implementation specifications.</p>
+
+        <div class="highlight-box">
+            <h4>Key Objectives</h4>
+            <ul>
+                <li>Increase repeat booking rate by 20%</li>
+                <li>Shift 15% of OTA bookings to direct channels</li>
+                <li>Compete with Airbnb's "local + personal" appeal</li>
+                <li>Build emotional loyalty through personalized engagement</li>
+            </ul>
+        </div>
+
+        <div class="two-column">
+            <div class="metric-box">
+                <div class="metric-value">5</div>
+                <div class="metric-label">Specialized AI Agents</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">10</div>
+                <div class="metric-label">Engagement Touchpoints</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">90</div>
+                <div class="metric-label">Day Journey Duration</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">7</div>
+                <div class="metric-label">Behavioral Insights</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Context -->
+    <h1 class="page-break">2. Business Context & Problem Statement</h1>
+    <div class="section">
+        <h2>2.1 Current Challenges</h2>
+        <p>NovaStar Hotels, a mid-range hotel chain, faces significant challenges in guest retention. Despite consistently positive stay experiences, guests fail to return for subsequent bookings. Market research indicates that competing platforms, particularly Airbnb, have successfully captured the "local and personal" travel experience narrative.</p>
+
+        <h2>2.2 Market Dynamics</h2>
+        <table>
+            <tr>
+                <th>Challenge</th>
+                <th>Impact</th>
+                <th>Current State</th>
+            </tr>
+            <tr>
+                <td>OTA Dependency</td>
+                <td>High commission costs, no direct relationship</td>
+                <td>65% of bookings via OTAs</td>
+            </tr>
+            <tr>
+                <td>Repeat Booking Rate</td>
+                <td>Lost lifetime value</td>
+                <td>18% (industry avg: 25%)</td>
+            </tr>
+            <tr>
+                <td>Brand Differentiation</td>
+                <td>Guests recall destination, not hotel</td>
+                <td>Low brand recall scores</td>
+            </tr>
+            <tr>
+                <td>Post-Stay Engagement</td>
+                <td>Memory decay, lost connection</td>
+                <td>Single survey email only</td>
+            </tr>
+        </table>
+
+        <h2>2.3 Strategic Opportunity</h2>
+        <p>By implementing an AI-powered post-stay engagement system, NovaStar can create meaningful, personalized connections with guests that extend beyond the physical stay. This system will transform transactional relationships into emotional loyalty, directly competing with Airbnb's personal touch through scalable AI-driven personalization.</p>
+    </div>
+
+    <!-- Multi-Agent Architecture -->
+    <h1 class="page-break">3. Multi-Agent Architecture Overview</h1>
+    <div class="section">
+        <h2>3.1 System Design Philosophy</h2>
+        <p>The engagement system employs a sequential multi-agent architecture where each agent specializes in a specific domain. This design enables clear separation of concerns, traceable decision-making, and modular updates without system-wide changes.</p>
+
+        <h2>3.2 Agent Pipeline</h2>
+        <div class="architecture-ascii">
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│    AGENT 1      │     │    AGENT 2      │     │    AGENT 3      │
+│  Guest Insight  │────▶│ Personalization │────▶│  AI Messaging   │
+│    Analyst      │     │   Strategist    │     │   Generator     │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
+        │                                               │
+        │         ┌─────────────────┐                   │
+        │         │    AGENT 5      │                   │
+        └────────▶│    Strategy     │◀──────────────────┘
+                  │    Evaluator    │
+                  └────────┬────────┘
+                           │
+                  ┌────────▼────────┐
+                  │    AGENT 4      │
+                  │    Systems      │
+                  │   Architect     │
+                  └─────────────────┘
+        </div>
+
+        <h2>3.3 Information Flow</h2>
+        <table>
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Data Transferred</th>
+            </tr>
+            <tr>
+                <td>Agent 1</td>
+                <td>Agent 2</td>
+                <td>7 insights, 5 personas, behavioral analysis</td>
+            </tr>
+            <tr>
+                <td>Agent 2</td>
+                <td>Agent 3</td>
+                <td>Journey map, personalization variables, triggers</td>
+            </tr>
+            <tr>
+                <td>Agent 3</td>
+                <td>Agent 4</td>
+                <td>Message templates, psychological rationale</td>
+            </tr>
+            <tr>
+                <td>Agent 4</td>
+                <td>Agent 5</td>
+                <td>Architecture, data flows, execution logic</td>
+            </tr>
+            <tr>
+                <td>Agent 5</td>
+                <td>Stakeholders</td>
+                <td>Evaluation, risks, KPIs, recommendations</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Agent 1 -->
+    <h1 class="page-break">4. Agent 1: Guest Insight Analyst</h1>
+    <div class="agent-box">
+        <div class="agent-header">
+            <div class="agent-number">1</div>
+            <div class="agent-title">Guest Insight Analyst</div>
+        </div>
+        <p><strong>Role:</strong> Analyze why satisfied guests don't return and identify behavioral, emotional, and economic factors.</p>
+    </div>
+
+    <h2>4.1 Key Insights</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Insight</th>
+            <th>Description</th>
+            <th>Impact</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>The "Invisible Hotel" Problem</td>
+            <td>Hotels deliver competent service but lack memorable differentiation. Guests recall the destination, not the hotel.</td>
+            <td><span class="badge badge-high">High</span></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Friction Asymmetry</td>
+            <td>OTA booking is frictionless; direct rebooking requires effort. Path of least resistance leads to competitors.</td>
+            <td><span class="badge badge-high">High</span></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Price Comparison Habit</td>
+            <td>Guests assume better deals exist elsewhere. Loyalty feels economically irrational without visible rewards.</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Memory Decay</td>
+            <td>Positive stay memories fade within 2-3 weeks. No reinforcement occurs post-checkout.</td>
+            <td><span class="badge badge-high">High</span></td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>The Personalization Gap</td>
+            <td>Hotels don't demonstrate they remember guests. Follow-up feels transactional, not relational.</td>
+            <td><span class="badge badge-high">High</span></td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Life Context Blindness</td>
+            <td>Hotels don't know why guests traveled. Generic offers feel irrelevant.</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Loyalty Program Fatigue</td>
+            <td>Points programs are complicated and slow. Guests are enrolled in too many programs.</td>
+            <td><span class="badge badge-low">Low</span></td>
+        </tr>
+    </table>
+
+    <h2>4.2 Guest Personas</h2>
+    <table>
+        <tr>
+            <th>Persona</th>
+            <th>Profile</th>
+            <th>Frequency</th>
+            <th>Motivations</th>
+            <th>Barriers</th>
+        </tr>
+        <tr>
+            <td><strong>Road Warrior Rachel</strong></td>
+            <td>Business traveler, 30-45</td>
+            <td>High (8-12x/yr)</td>
+            <td>Consistency, convenience</td>
+            <td>Corporate booking tools</td>
+        </tr>
+        <tr>
+            <td><strong>Weekend Escape Eric</strong></td>
+            <td>Couple, 28-40</td>
+            <td>Medium (2-4x/yr)</td>
+            <td>Romance, local experiences</td>
+            <td>Seeks novelty</td>
+        </tr>
+        <tr>
+            <td><strong>Family Vacation Fiona</strong></td>
+            <td>Parent, 35-50</td>
+            <td>Low (1-2x/yr)</td>
+            <td>Kid-friendly, amenities</td>
+            <td>Long gaps between travel</td>
+        </tr>
+        <tr>
+            <td><strong>Budget Conscious Ben</strong></td>
+            <td>Solo/couple, 25-35</td>
+            <td>Medium</td>
+            <td>Lowest price</td>
+            <td>Always comparison shops</td>
+        </tr>
+        <tr>
+            <td><strong>Event Attendee Anna</strong></td>
+            <td>Conference/wedding guest</td>
+            <td>Sporadic</td>
+            <td>Proximity to event</td>
+            <td>Organizer-driven booking</td>
+        </tr>
+    </table>
+
+    <!-- Agent 2 -->
+    <h1 class="page-break">5. Agent 2: Post-Stay Personalization Strategist</h1>
+    <div class="agent-box">
+        <div class="agent-header">
+            <div class="agent-number">2</div>
+            <div class="agent-title">Post-Stay Personalization Strategist</div>
+        </div>
+        <p><strong>Role:</strong> Design a post-stay engagement strategy based on Agent 1 insights, defining touchpoints over 30-90 days.</p>
+    </div>
+
+    <h2>5.1 Engagement Journey Map (90 Days)</h2>
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Touchpoint</th>
+            <th>Purpose</th>
+            <th>Addresses Insight</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>Thank-you + Memory Capture</td>
+            <td>Create emotional anchor at checkout</td>
+            <td>#1, #4</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Micro Survey (3 questions)</td>
+            <td>Gather preference data</td>
+            <td>#6</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Photo/Memory Email</td>
+            <td>Reinforce positive memories</td>
+            <td>#4, #5</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Loyalty Value Explainer</td>
+            <td>Combat program fatigue</td>
+            <td>#7</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>Local Content ("What you missed")</td>
+            <td>Compete with Airbnb's local appeal</td>
+            <td>#3, #5</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>"We Remember You" Message</td>
+            <td>Demonstrate recognition</td>
+            <td>#5, #1</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>Soft Rebooking Prompt</td>
+            <td>Season-based anticipation</td>
+            <td>#6</td>
+        </tr>
+        <tr>
+            <td>45</td>
+            <td>Exclusive Direct-Booking Offer</td>
+            <td>Counter price comparison habit</td>
+            <td>#2, #3</td>
+        </tr>
+        <tr>
+            <td>60</td>
+            <td>Event/Occasion Reminder</td>
+            <td>Anniversary/special date triggers</td>
+            <td>#6</td>
+        </tr>
+        <tr>
+            <td>90</td>
+            <td>Re-engagement or Sunset</td>
+            <td>Final attempt or archive</td>
+            <td>#4</td>
+        </tr>
+    </table>
+
+    <h2>5.2 Personalization Variables</h2>
+    <div class="two-column">
+        <div>
+            <h3>Guest Data</h3>
+            <ul>
+                <li><code>guest_name</code> - Reservation system</li>
+                <li><code>stay_dates</code> - PMS data</li>
+                <li><code>room_type</code> - PMS data</li>
+                <li><code>purpose_of_travel</code> - Survey</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Behavioral Data</h3>
+            <ul>
+                <li><code>companion_type</code> - Booking data</li>
+                <li><code>local_activities</code> - Concierge logs</li>
+                <li><code>coffee_preference</code> - F&B POS</li>
+                <li><code>special_occasions</code> - Survey/notes</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Agent 3 -->
+    <h1 class="page-break">6. Agent 3: AI Messaging & Content Generator</h1>
+    <div class="agent-box">
+        <div class="agent-header">
+            <div class="agent-number">3</div>
+            <div class="agent-title">AI Messaging & Content Generator</div>
+        </div>
+        <p><strong>Role:</strong> Generate concrete AI-driven post-stay messages that compete with Airbnb's "human warmth."</p>
+    </div>
+
+    <h2>6.1 Message 1: Immediate Post-Checkout (Day 0)</h2>
+    <p><strong>Subject:</strong> Thanks for staying with us, {guest_name} — safe travels home</p>
+    <div class="message-example">Hi <span class="var">{guest_name}</span>,
+
+We hope your <span class="var">{purpose_of_travel}</span> in <span class="var">{city}</span> was everything you wanted it to be.
+
+Your room on the <span class="var">{floor_number}</span>th floor is already missing you — we've made
+a note that you prefer <span class="var">{room_preference}</span> for next time.
+
+If anything about your stay didn't meet expectations, reply directly to
+this email. I read every response personally.
+
+Until we meet again,
+<span class="var">{hotel_manager_name}</span>
+General Manager, NovaStar <span class="var">{location}</span>
+
+P.S. — Your checkout photo from the lobby is attached.</div>
+
+    <p><strong>Psychological Rationale:</strong></p>
+    <ul>
+        <li>Personal signature from GM counters "invisible hotel" problem</li>
+        <li>"Already missing you" creates emotional reciprocity</li>
+        <li>Noting room preference demonstrates visible personalization</li>
+        <li>Photo attachment creates tangible memory anchor</li>
+    </ul>
+
+    <h2>6.2 Message 2: Memory-Based Follow-up (Day 14)</h2>
+    <p><strong>Subject:</strong> {guest_name}, we found something you'd love near {city}</p>
+    <div class="message-example">Hi <span class="var">{guest_name}</span>,
+
+Remember that <span class="var">{local_attraction}</span> you visited during your trip?
+
+They just announced a <span class="var">{relevant_event}</span> happening next month.
+Thought you'd want to know.
+
+Also — our concierge put together a list of hidden gems you didn't
+get to see last time:
+
+• <span class="var">{local_recommendation_1}</span> — 10 min walk from our lobby
+• <span class="var">{local_recommendation_2}</span> — perfect for <span class="var">{companion_type}</span>
+• <span class="var">{local_recommendation_3}</span> — the locals' favorite
+
+No booking pitch today. Just thought you'd enjoy this.
+
+Warmly,
+The NovaStar <span class="var">{location}</span> team</div>
+
+    <p><strong>Psychological Rationale:</strong></p>
+    <ul>
+        <li>"No booking pitch" builds trust and reduces commercial fatigue</li>
+        <li>Local content competes directly with Airbnb's positioning</li>
+        <li>Companion-aware recommendations show life context understanding</li>
+    </ul>
+
+    <h2>6.3 Message 3: Rebooking Incentive (Day 45)</h2>
+    <p><strong>Subject:</strong> {guest_name} — your room is waiting (and 20% off is too)</p>
+    <div class="message-example">Hi <span class="var">{guest_name}</span>,
+
+It's been 45 days since you checked out of room <span class="var">{room_number}</span>.
+
+Here's what happens when you book direct with us:
+
+✓ Your coffee order (<span class="var">{coffee_preference}</span>) ready at breakfast
+✓ Same floor, same view — because we saved your preferences
+✓ 20% off best available rate (better than Expedia, we checked)
+✓ Free late checkout — because <span class="var">{purpose_of_travel}</span> trips deserve extra sleep
+
+This rate is locked for you until <span class="var">{expiration_date}</span>.
+
+[BOOK MY ROOM →]
+
+P.S. — We remember you liked <span class="var">{specific_amenity}</span>. It'll be waiting.</div>
+
+    <!-- Agent 4 -->
+    <h1 class="page-break">7. Agent 4: Systems & Automation Architect</h1>
+    <div class="agent-box">
+        <div class="agent-header">
+            <div class="agent-number">4</div>
+            <div class="agent-title">Systems & Automation Architect</div>
+        </div>
+        <p><strong>Role:</strong> Translate strategy into a technical AI system with agents, data flows, and automation logic.</p>
+    </div>
+
+    <h2>7.1 System Architecture</h2>
+    <div class="architecture-ascii">
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     NOVASTAR POST-STAY ENGAGEMENT SYSTEM                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+                         DATA INGESTION LAYER
+    ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
+    │     PMS     │  │  POS/F&B    │  │  Concierge  │  │   Survey    │
+    │   (Opera)   │  │   System    │  │    Logs     │  │  Responses  │
+    └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘
+           └────────────────┴────────────────┴────────────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────┐
+                         │  GUEST PROFILE  │
+                         │   AGGREGATOR    │
+                         └────────┬────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         AI AGENT ORCHESTRATOR                           │
+│  ┌─────────────────────────────────────────────────────────────────┐   │
+│  │                    JOURNEY STATE MACHINE                         │   │
+│  │  [D0]──▶[D1]──▶[D3]──▶[D7]──▶[D14]──▶[D21]──▶[D30]──▶[D45]...  │   │
+│  └─────────────────────────────────────────────────────────────────┘   │
+│         ┌──────────────────┬──────────────────┬──────────────────┐     │
+│         ▼                  ▼                  ▼                  │     │
+│  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐            │     │
+│  │  TRIGGER    │   │  CONTENT    │   │  CHANNEL    │            │     │
+│  │  EVALUATOR  │   │  GENERATOR  │   │  SELECTOR   │            │     │
+│  └─────────────┘   └─────────────┘   └─────────────┘            │     │
+└─────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+                         DELIVERY & FEEDBACK
+    ┌─────────────┐     ┌─────────────┐     ┌─────────────────────────┐
+    │   SendGrid  │     │   Twilio    │     │    Analytics Engine     │
+    │   (Email)   │     │   (SMS)     │     │    (Feedback Loop)      │
+    └─────────────┘     └─────────────┘     └─────────────────────────┘
+    </div>
+
+    <h2>7.2 Execution Flow</h2>
+    <table>
+        <tr>
+            <th>Step</th>
+            <th>Action</th>
+            <th>Input</th>
+            <th>Output</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Checkout Event Received</td>
+            <td>PMS webhook</td>
+            <td>unified_guest_profile</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Journey Initialization</td>
+            <td>Guest profile</td>
+            <td>journey_instance, scheduled_triggers</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Trigger Evaluation</td>
+            <td>Time, events, behavior</td>
+            <td>trigger_decision</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Content Generation</td>
+            <td>Template + profile</td>
+            <td>rendered_message</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Channel Selection</td>
+            <td>Preferences, history</td>
+            <td>delivery_channel</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Delivery Execution</td>
+            <td>Message + channel</td>
+            <td>delivery_confirmation</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Feedback Loop</td>
+            <td>Engagement events</td>
+            <td>updated_profile, training_data</td>
+        </tr>
+    </table>
+
+    <!-- Agent 5 -->
+    <h1 class="page-break">8. Agent 5: Strategy Evaluator & Critic</h1>
+    <div class="agent-box">
+        <div class="agent-header">
+            <div class="agent-number">5</div>
+            <div class="agent-title">Strategy Evaluator & Critic</div>
+        </div>
+        <p><strong>Role:</strong> Evaluate the effectiveness of the multi-agent workflow and identify strengths, weaknesses, and failure modes.</p>
+    </div>
+
+    <h2>8.1 Multi-Agent Collaboration Assessment</h2>
+    <div class="pros-cons">
+        <div class="pros">
+            <h4>✓ Strengths</h4>
+            <ul>
+                <li>Clear role separation reduces cognitive overload</li>
+                <li>Traceable reasoning for audit purposes</li>
+                <li>Domain expertise applied at appropriate stages</li>
+                <li>Composable — can swap agents independently</li>
+                <li>Human-auditable checkpoints between stages</li>
+                <li>Prevents scope creep within agents</li>
+            </ul>
+        </div>
+        <div class="cons">
+            <h4>✗ Weaknesses</h4>
+            <ul>
+                <li>Context compression loses nuance in handoffs</li>
+                <li>No backpropagation — later agents can't inform earlier ones</li>
+                <li>Sequential bottleneck — no parallel exploration</li>
+                <li>Single path — first approach gets implemented</li>
+                <li>Handoff quality depends on summarization</li>
+                <li>No iteration — Agent 5 can't revise Agent 2</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>8.2 Human Oversight Requirements</h2>
+    <ol>
+        <li><strong>Message tone review</strong> — AI can fill templates but humans must approve emotional tone</li>
+        <li><strong>Exception handling</strong> — Guest complaints need human routing</li>
+        <li><strong>Privacy decisions</strong> — What data to collect and how to use it</li>
+        <li><strong>Persona validation</strong> — Agent 1's personas need validation against real guest research</li>
+        <li><strong>Offer economics</strong> — Discount levels need revenue management approval</li>
+        <li><strong>Brand consistency</strong> — Ensuring AI-generated content matches brand voice</li>
+        <li><strong>Negative feedback triage</strong> — When to escalate vs. automated recovery</li>
+    </ol>
+
+    <!-- KPIs -->
+    <h1 class="page-break">10. Key Performance Indicators</h1>
+    <div class="section">
+        <h2>10.1 Leading Indicators (Engagement)</h2>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Target</th>
+                <th>Measurement</th>
+            </tr>
+            <tr>
+                <td>Email Open Rate</td>
+                <td>>35%</td>
+                <td>By touchpoint, daily</td>
+            </tr>
+            <tr>
+                <td>Click-through Rate</td>
+                <td>>8%</td>
+                <td>On rebooking CTAs</td>
+            </tr>
+            <tr>
+                <td>Survey Response Rate</td>
+                <td>>25%</td>
+                <td>Day 1 micro-survey</td>
+            </tr>
+            <tr>
+                <td>Unsubscribe Rate</td>
+                <td><2%</td>
+                <td>Cumulative over journey</td>
+            </tr>
+            <tr>
+                <td>Personalization Fill Rate</td>
+                <td>>80%</td>
+                <td>Variables populated per message</td>
+            </tr>
+        </table>
+
+        <h2>10.2 Lagging Indicators (Business Impact)</h2>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Target</th>
+                <th>Measurement</th>
+            </tr>
+            <tr>
+                <td>Direct Booking Rate Increase</td>
+                <td>+15% YoY</td>
+                <td>Monthly, vs. control</td>
+            </tr>
+            <tr>
+                <td>Repeat Stay Rate</td>
+                <td>+20%</td>
+                <td>Within 12 months</td>
+            </tr>
+            <tr>
+                <td>OTA Booking Share Decrease</td>
+                <td>-10%</td>
+                <td>Quarterly</td>
+            </tr>
+            <tr>
+                <td>Customer Lifetime Value</td>
+                <td>+25%</td>
+                <td>Engaged vs. non-engaged cohorts</td>
+            </tr>
+            <tr>
+                <td>Revenue per Engaged Guest</td>
+                <td>+30%</td>
+                <td>Vs. control group</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Risk Assessment -->
+    <h1 class="page-break">11. Risk Assessment</h1>
+    <div class="section">
+        <table>
+            <tr>
+                <th>Risk</th>
+                <th>Likelihood</th>
+                <th>Impact</th>
+                <th>Mitigation Strategy</th>
+            </tr>
+            <tr>
+                <td>Insight drift — strategy doesn't address insights</td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td><span class="badge badge-high">High</span></td>
+                <td>Require explicit insight→decision mapping</td>
+            </tr>
+            <tr>
+                <td>Over-personalization — messages feel creepy</td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td><span class="badge badge-high">High</span></td>
+                <td>Human review of templates; prominent opt-out</td>
+            </tr>
+            <tr>
+                <td>Data sparsity — low-data guests can't be personalized</td>
+                <td><span class="badge badge-high">High</span></td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td>Default personas for low-data guests; graceful degradation</td>
+            </tr>
+            <tr>
+                <td>Channel fatigue — 10 touchpoints annoy guests</td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td>Engagement score gating; respect unsubscribes</td>
+            </tr>
+            <tr>
+                <td>Technical debt — architecture requires significant integration</td>
+                <td><span class="badge badge-high">High</span></td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td>Phase implementation; start with email-only</td>
+            </tr>
+            <tr>
+                <td>Measurement gap — attribution of rebookings is hard</td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td><span class="badge badge-high">High</span></td>
+                <td>Control groups; multi-touch attribution model</td>
+            </tr>
+            <tr>
+                <td>Privacy compliance — GDPR/CCPA requirements</td>
+                <td><span class="badge badge-medium">Medium</span></td>
+                <td><span class="badge badge-high">High</span></td>
+                <td>Legal review; preference center; consent tracking</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Recommendations -->
+    <h1 class="page-break">12. Recommendations & Next Steps</h1>
+    <div class="section">
+        <h2>12.1 Implementation Phases</h2>
+        <table>
+            <tr>
+                <th>Phase</th>
+                <th>Scope</th>
+                <th>Dependencies</th>
+            </tr>
+            <tr>
+                <td><strong>Phase 1: Foundation</strong></td>
+                <td>PMS integration, guest profile aggregation, Day 0 + Day 45 messages only</td>
+                <td>PMS API access, SendGrid setup</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2: Enrichment</strong></td>
+                <td>Survey integration, F&B data, full 10-touchpoint journey</td>
+                <td>Phase 1 complete, POS integration</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 3: Intelligence</strong></td>
+                <td>ML-based trigger optimization, A/B testing framework, predictive rebooking</td>
+                <td>6+ months of data, data science resources</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 4: Expansion</strong></td>
+                <td>Multi-channel (SMS, push), real-time personalization, loyalty integration</td>
+                <td>Phase 3 complete, mobile app</td>
+            </tr>
+        </table>
+
+        <h2>12.2 Immediate Actions</h2>
+        <ol>
+            <li>Validate personas with actual guest research (2-week survey)</li>
+            <li>Legal review of data collection and messaging compliance</li>
+            <li>Establish PMS API access and data extraction pipeline</li>
+            <li>Design A/B testing framework with proper control groups</li>
+            <li>Create brand voice guidelines for AI-generated content</li>
+            <li>Define escalation paths for negative feedback</li>
+        </ol>
+
+        <h2>12.3 Success Criteria</h2>
+        <div class="highlight-box">
+            <h4>6-Month Milestones</h4>
+            <ul>
+                <li>System live with Phase 1 scope across all properties</li>
+                <li>Email open rate exceeds 35% benchmark</li>
+                <li>10% measurable lift in direct booking inquiries</li>
+                <li>Positive guest feedback on personalization (NPS component)</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>12-Month Milestones</h4>
+            <ul>
+                <li>Full 10-touchpoint journey operational</li>
+                <li>15% increase in direct bookings vs. control</li>
+                <li>20% improvement in repeat stay rate</li>
+                <li>Demonstrated ROI covering system development costs</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>NovaStar Hotels — AI Post-Stay Engagement System</strong></p>
+        <p>Confidential Internal Document | February 2026</p>
+        <p>Generated by Multi-Agent AI Workflow System</p>
+        <p style="margin-top: 10px;">Live Demo: <a href="https://vinayakcsnci.github.io/novastar-engagement/">https://vinayakcsnci.github.io/novastar-engagement/</a></p>
+    </div>
+</body>
+</html>
